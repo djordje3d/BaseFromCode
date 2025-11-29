@@ -1,9 +1,13 @@
 from logging.config import fileConfig
 
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool
+# Ovo govori Alembic-u da koristi tvoje SQLAlchemy modele za generisanje migracija.
+from app.model import Base  # putanja do tvog models.py
 
-from alembic import context
+from sqlalchemy import engine_from_config
+from sqlalchemy import pool  # SQLAlchemy is a SQL toolkit and ORM for Python.
+
+from alembic import context  # Alembic is a database migration tool for SQLAlchemy.
+# context is the main object used in Alembic env.py scripts to manage migrations.
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -14,22 +18,12 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# add your model's MetaData object here
-# for 'autogenerate' support
-# from myapp import mymodel
-# target_metadata = mymodel.Base.metadata
 
-# Ovo govori Alembic-u da koristi tvoje SQLAlchemy modele za generisanje migracija.
-from app.model import Base  # putanja do tvog models.py
-target_metadata = Base.metadata
+target_metadata = Base.metadata  # It tells Alembic where your models' metadata is
+# so it can compare the database schema and generate migrations.
 
 print("📦 Alembic vidi sledeće tabele:")
 print(Base.metadata.tables.keys())
-
-# other values from the config, defined by the needs of env.py,
-# can be acquired:
-# my_important_option = config.get_main_option("my_important_option")
-# ... etc.
 
 
 def run_migrations_offline() -> None:

@@ -103,7 +103,7 @@ class ParkingService:
                 self.db.query(VehicleType).filter_by(id=ticket.vehicle_type_id).first()
             )
             print(
-                f"Type: {vehicle_type.type:<5} | Reg: {ticket.vehicle_registration:<10} "
+                f"Type: {vehicle_type.type:<5} | Reg: {ticket.vehicle_registration:<10} "  # type: 5 karaktera, reg: 10 karaktera
                 f"| Entry: {entry} | Exit: {now} | Barcode: {ticket.bar_code}"
             )
         print("-" * 80)

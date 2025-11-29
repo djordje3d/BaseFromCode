@@ -77,7 +77,7 @@ def get_active_vehicles():  # Tipovi vozila sa aktivnim kartama u parkingu iz ba
 
 
 @router.get("/revenue/today")
-def get_revenue_today():
+def get_revenue_today():  # Ukupni prihod od plaćenih karata danas
     today = datetime.now().date()
     tickets_today = (
         service.db.query(Ticket)
